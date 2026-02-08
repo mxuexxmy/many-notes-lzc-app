@@ -1,0 +1,38 @@
+{
+  "name": "Many Notes",
+  "package": "xyz.mxue.manynotes",
+  "description": "Many Notes 是一款专为简便性而设计的 Markdown 笔记应用程序！轻松创建或导入您的保管库并立即整理您的想法。",
+  "homepage": "https://github.com/brufdev/many-notes",
+  "author": "brufdev",
+  "app_features": [],
+  "subdomain": "manynotes",
+  "version": "0.0.1",
+  "iconPath": "lzc-app-icon.png",
+  "composePath": "docker-compose.yml",
+  "unsupported_platforms": [],
+  "lastRouteType": "from_compose",
+  "port_mappings": {
+    "php_80_8080": {
+      "use": true,
+      "type": "http",
+      "path": "/",
+      "targetPath": "/"
+    }
+  },
+  "image_brufdev_many-notes_latest": {
+    "originalImage": "brufdev/many-notes:latest",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/brufdev/many-notes:6028d27a47ba62f0",
+    "timestamp": "2025-03-15T12:25:48.309Z"
+  },
+  "php_volume_database_/var/www/html/database/sqlite_action": "emptyDir",
+  "php_volume_/var/www/html/database/sqlite_location": "app_data",
+  "php_volume_storage-logs_/var/www/html/storage/logs_action": "emptyDir",
+  "php_volume_/var/www/html/storage/logs_location": "app_data",
+  "php_volume_storage-private_/var/www/html/storage/app/private_action": "emptyDir",
+  "php_volume_/var/www/html/storage/app/private_location": "app_data",
+  "php_volume_storage-public_/var/www/html/storage/app/public_action": "emptyDir",
+  "php_volume_/var/www/html/storage/app/public_location": "app_data",
+  "php_volume_storage-sessions_/var/www/html/storage/framework/sessions_action": "emptyDir",
+  "php_volume_/var/www/html/storage/framework/sessions_location": "app_data"
+}

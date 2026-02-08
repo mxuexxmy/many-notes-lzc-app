@@ -1,0 +1,29 @@
+lzc-sdk-version: "0.1"
+name: Many Notes
+package: xyz.mxue.manynotes
+version: 0.0.1
+description: Many Notes 是一款专为简便性而设计的 Markdown 笔记应用程序！轻松创建或导入您的保管库并立即整理您的想法。
+homepage: https://github.com/brufdev/many-notes
+author: brufdev
+application:
+  subdomain: manynotes
+  background_task: false
+  multi_instance: false
+  gpu_accel: false
+  kvm_accel: false
+  usb_accel: false
+  routes:
+    - /=http://php.xyz.mxue.manynotes.lzcapp:80/
+services:
+  php:
+    image: registry.lazycat.cloud/mxuexxmy/brufdev/many-notes:6028d27a47ba62f0
+    user: root
+    environment:
+      - APP_URL=https://manynotes.${LAZYCAT_BOX_DOMAIN}
+      - ASSET_URL=https://manynotes.${LAZYCAT_BOX_DOMAIN}
+    binds:
+      - /lzcapp/var/sqlite:/var/www/html/database/sqlite
+      - /lzcapp/var/logs:/var/www/html/storage/logs
+      - /lzcapp/var/private:/var/www/html/storage/app/private
+      - /lzcapp/var/public:/var/www/html/storage/app/public
+      - /lzcapp/var/sessions:/var/www/html/storage/framework/sessions
